@@ -8,7 +8,8 @@ on:
   workflow_call:              # reusable: deploy.yml runs this before deploying
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Keyed by branch name so the push run and the PR run of one branch cancel each other.
+  group: ci-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
