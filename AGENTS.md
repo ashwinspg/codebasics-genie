@@ -7,6 +7,7 @@
 - **Run App**: `uv run uvicorn src.<package_name>.main:app --reload`
 - **Run Tests**: `uv run pytest -x --tb=short`
 - **Lint & Format**: `uv run ruff check --fix . && uv run ruff format .`
+- **Format Check (required)**: `uv run ruff format --check .` must pass before finishing any task. It covers every file ruff handles, including Python code blocks in Markdown (e.g., `.claude/skills/**/SKILL.md`), so run `uv run ruff format .` after editing those too. CI enforces the same check.
 - **Type Check**: `uv run mypy src/`
 
 ## Project Structure & Packaging Conventions

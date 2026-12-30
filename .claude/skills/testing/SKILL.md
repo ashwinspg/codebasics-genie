@@ -39,6 +39,7 @@ Reset overrides in a fixture, never inline, so a failing assertion cannot leak s
 def override_service():
     def _set(provider, factory):
         app.dependency_overrides[provider] = factory
+
     yield _set
     app.dependency_overrides.clear()
 ```
@@ -49,6 +50,7 @@ Exercise the client's real error mapping by mocking at the transport, with `http
 ```python
 def handler(request: httpx.Request) -> httpx.Response:
     return httpx.Response(200, json={"choices": [{"message": {"content": "pong"}}]})
+
 
 client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
 ```
